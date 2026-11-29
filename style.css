@@ -1,0 +1,1365 @@
+
+/* =====================================
+   ARJUNA - DARK THEME
+   ===================================== */
+
+/* 1. Global Settings */
+
+:root {
+    --bg-color: #0B1020;
+    --sidebar-color: #11182B;
+    --card-color: #151E32;
+    --card-hover: #1B2740;
+
+    --primary-color: #8B5CF6;
+    --primary-hover: #7C3AED;
+    --purple-light: #A78BFA;
+
+    --text-color: #F8FAFC;
+    --secondary-text: #94A3B8;
+
+    --border-color: #26334B;
+
+    --green: #22C55E;
+    --orange: #F59E0B;
+    --blue: #38BDF8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    min-height: 100vh;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* 2. Main Application Layout */
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* 3. Sidebar */
+
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background-color: var(--sidebar-color);
+    border-right: 1px solid var(--border-color);
+    padding: 28px 18px;
+
+    display: flex;
+    flex-direction: column;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 48px;
+}
+
+.logo h2 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.logo-icon {
+    width: 38px;
+    height: 38px;
+    background: linear-gradient(135deg, #8B5CF6, #6D28D9);
+    border-radius: 11px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 21px;
+    font-weight: bold;
+    color: white;
+}
+
+.menu-label {
+    color: var(--secondary-text);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin: 0 0 16px 12px;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    width: 100%;
+    padding: 13px 15px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: transparent;
+    color: var(--secondary-text);
+
+    font-size: 14px;
+    text-align: left;
+
+    transition: 0.25s ease;
+}
+
+.nav-link span {
+    width: 20px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.nav-link:hover {
+    background-color: var(--card-hover);
+    color: white;
+}
+
+.nav-link.active {
+    background-color: rgba(139, 92, 246, 0.16);
+    color: var(--purple-light);
+    font-weight: 600;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    border-top: 1px solid var(--border-color);
+    padding: 20px 8px 0;
+}
+
+.sidebar-footer p {
+    color: var(--text-color);
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.sidebar-footer span {
+    color: var(--secondary-text);
+    font-size: 11px;
+}
+
+/* 4. Main Content */
+
+.main-content {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    padding: 30px 38px;
+}
+
+/* 5. Top Header */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 30px;
+}
+
+.welcome-text {
+    color: var(--purple-light);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.4px;
+    margin-bottom: 7px;
+}
+
+.topbar h1 {
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.profile-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+
+    background: linear-gradient(135deg, #8B5CF6, #4F46E5);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: bold;
+    color: white;
+}
+
+.user-profile h4 {
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.user-profile p {
+    color: var(--secondary-text);
+    font-size: 11px;
+}
+
+/* 6. Page Sections */
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.page-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.page-intro h2 {
+    font-size: 22px;
+    margin-bottom: 7px;
+}
+
+.page-intro p {
+    color: var(--secondary-text);
+    font-size: 13px;
+}
+
+/* 7. Statistics Cards */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 13px;
+    padding: 21px;
+
+    transition: 0.25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    background-color: var(--card-hover);
+    border-color: var(--primary-color);
+}
+
+.stat-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 16px;
+}
+
+.stat-icon.purple {
+    background: rgba(139, 92, 246, 0.16);
+    color: var(--purple-light);
+}
+
+.stat-icon.green {
+    background: rgba(34, 197, 94, 0.14);
+    color: var(--green);
+}
+
+.stat-icon.orange {
+    background: rgba(245, 158, 11, 0.14);
+    color: var(--orange);
+}
+
+.stat-icon.blue {
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--blue);
+}
+
+.stat-card > p {
+    color: var(--secondary-text);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.stat-card h2 {
+    font-size: 29px;
+    margin-bottom: 6px;
+}
+
+.stat-card > span {
+    color: var(--secondary-text);
+    font-size: 11px;
+}
+
+/* 8. Dashboard Content */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+}
+
+.content-card {
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 13px;
+    padding: 24px;
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.card-heading h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.card-heading p {
+    font-size: 12px;
+    color: var(--secondary-text);
+}
+
+.text-button {
+    border: none;
+    background: transparent;
+    color: var(--purple-light);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.text-button:hover {
+    color: white;
+}
+
+/* 9. Empty State */
+
+.empty-state {
+    text-align: center;
+    padding: 25px 10px;
+}
+
+.empty-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: rgba(139, 92, 246, 0.16);
+    color: var(--purple-light);
+    font-size: 23px;
+}
+
+.empty-state h4 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.empty-state p {
+    font-size: 12px;
+    color: var(--secondary-text);
+    margin-bottom: 18px;
+}
+
+/* 10. Buttons */
+
+.primary-button {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 17px;
+
+    background-color: var(--primary-color);
+    color: white;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: 0.25s ease;
+}
+
+.primary-button:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+/* 11. Focus Timer Preview */
+
+.focus-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 8px 0;
+}
+
+.timer-circle {
+    width: 155px;
+    height: 155px;
+    border-radius: 50%;
+
+    border: 7px solid rgba(139, 92, 246, 0.25);
+    outline: 2px solid var(--primary-color);
+    outline-offset: -8px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.timer-circle span {
+    font-size: 34px;
+    font-weight: bold;
+}
+
+.timer-circle small {
+    color: var(--secondary-text);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 6px;
+}
+
+/* 12. Footer */
+
+.app-footer {
+    text-align: center;
+    padding: 30px 0 10px;
+    color: var(--secondary-text);
+    font-size: 11px;
+}
+
+/* 13. Responsive Design */
+
+@media (max-width: 1100px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 75px;
+        padding: 22px 10px;
+    }
+
+    .logo {
+        justify-content: center;
+        margin-bottom: 40px;
+    }
+
+    .logo h2,
+    .menu-label,
+    .nav-link:not(.active),
+    .sidebar-footer {
+        display: none;
+    }
+
+    .nav-link {
+        justify-content: center;
+        padding: 13px 8px;
+    }
+
+    .nav-link span {
+        font-size: 20px;
+    }
+
+    .main-content {
+        margin-left: 75px;
+        width: calc(100% - 75px);
+        padding: 24px 18px;
+    }
+
+    .topbar h1 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-content {
+        padding: 20px 12px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 14px;
+    }
+
+    .stat-card h2 {
+        font-size: 24px;
+    }
+
+    .topbar {
+        gap: 10px;
+    }
+
+    .user-profile > div:last-child {
+        display: none;
+    }
+
+    .content-card {
+        padding: 17px;
+    }
+
+    .page-intro h2 {
+        font-size: 19px;
+    }
+}
+
+/* =====================================
+   TASK MANAGER STYLING
+   ===================================== */
+
+.task-form-card {
+    margin-bottom: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 18px;
+    flex: 1;
+}
+
+.form-group label {
+    color: var(--secondary-text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.task-controls input,
+.task-controls select {
+    width: 100%;
+    padding: 12px 13px;
+
+    background: var(--bg-color);
+    color: var(--text-color);
+
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+
+    outline: none;
+    font-size: 13px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.task-controls input:focus,
+.task-controls select:focus {
+    border-color: var(--primary-color);
+}
+
+.form-group input::placeholder,
+.task-controls input::placeholder {
+    color: #64748B;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.cancel-button {
+    padding: 11px 17px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--secondary-text);
+    font-size: 12px;
+}
+
+/* Task List */
+
+.task-list-card {
+    min-height: 250px;
+}
+
+.task-count {
+    color: var(--purple-light);
+    background: rgba(139, 92, 246, 0.14);
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.task-controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.task-controls input {
+    flex: 1;
+}
+
+.task-controls select {
+    max-width: 180px;
+}
+
+/* Individual Task */
+
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+
+    margin-bottom: 12px;
+    background: var(--bg-color);
+
+    transition: 0.2s ease;
+}
+
+.task-item:hover {
+    border-color: var(--primary-color);
+    background: var(--card-hover);
+}
+
+.task-item.completed .task-title {
+    text-decoration: line-through;
+    color: var(--secondary-text);
+}
+
+.task-details {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+}
+
+/* Visible Mark as Complete Control */
+
+.task-completion {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    min-width: 112px;
+    padding: 5px 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    color: var(--secondary-text);
+    font-size: 11px;
+    line-height: 1.35;
+    cursor: pointer;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+.task-completion:has(.task-checkbox:checked) {
+    color: #4ADE80;
+    border-color: rgba(74, 222, 128, 0.35);
+    background: rgba(74, 222, 128, 0.08);
+}
+
+.task-checkbox {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary-color);
+    cursor: pointer;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.task-title {
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.task-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+    color: var(--secondary-text);
+    font-size: 11px;
+}
+
+.priority {
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.priority.High {
+    color: #F87171;
+    background: rgba(239, 68, 68, 0.13);
+}
+
+.priority.Medium {
+    color: #FBBF24;
+    background: rgba(245, 158, 11, 0.13);
+}
+
+.priority.Low {
+    color: #4ADE80;
+    background: rgba(34, 197, 94, 0.13);
+}
+
+/* Task Action Buttons */
+
+.task-actions {
+    display: flex;
+    gap: 7px;
+    flex-shrink: 0;
+}
+
+.task-action-btn {
+    padding: 7px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--secondary-text);
+    font-size: 11px;
+}
+
+.task-action-btn:hover {
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.delete-btn:hover {
+    color: #F87171;
+    border-color: #F87171;
+}
+
+/* Mobile Form and Tasks */
+
+@media (max-width: 600px) {
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .task-controls {
+        flex-direction: column;
+    }
+
+    .task-controls select {
+        max-width: none;
+    }
+
+    .task-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .task-actions {
+        align-self: flex-end;
+    }
+}
+
+/* Fix navigation visibility on mobile */
+
+@media (max-width: 768px) {
+    .nav-link {
+        font-size: 0;
+    }
+
+    .nav-link span {
+        font-size: 20px;
+    }
+
+    .nav-link:not(.active) {
+        display: flex;
+    }
+}
+
+/* Dashboard task preview */
+
+.dashboard-task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border-color);
+
+    font-size: 12px;
+}
+
+.dashboard-task:last-child {
+    border-bottom: none;
+}
+
+.dashboard-task > span:first-child {
+    overflow-wrap: anywhere;
+}
+
+.task-status {
+    font-size: 10px;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.task-status.done {
+    color: var(--green);
+}
+
+.task-status.pending {
+    color: var(--orange);
+}
+
+/* =====================================
+   STUDENT LOGIN AND REGISTRATION
+   ===================================== */
+
+[hidden] {
+    display: none !important;
+}
+
+.auth-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 16px;
+    background:
+        radial-gradient(circle at top left, rgba(139, 92, 246, 0.16), transparent 35%),
+        var(--bg-color);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 34px;
+    background: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+}
+
+.auth-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.auth-brand h1 {
+    font-size: 25px;
+}
+
+.auth-subtitle,
+.auth-description {
+    color: var(--secondary-text);
+    text-align: center;
+    font-size: 13px;
+}
+
+.auth-subtitle {
+    margin-bottom: 30px;
+}
+
+.auth-card h2 {
+    font-size: 21px;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.auth-description {
+    margin-bottom: 24px;
+}
+
+.auth-card .form-group {
+    margin-bottom: 17px;
+}
+
+.auth-card .form-group input,
+.subject-form .form-group input {
+    width: 100%;
+    padding: 12px 13px;
+    background: var(--bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+}
+
+.auth-card .form-group input:focus,
+.subject-form .form-group input:focus {
+    border-color: var(--primary-color);
+}
+
+.auth-submit {
+    width: 100%;
+    padding: 13px;
+    margin-top: 5px;
+}
+
+.auth-switch {
+    color: var(--secondary-text);
+    text-align: center;
+    font-size: 12px;
+    margin-top: 22px;
+}
+
+.auth-switch button {
+    border: none;
+    background: transparent;
+    color: var(--purple-light);
+    font-weight: 600;
+}
+
+.auth-notice {
+    color: var(--secondary-text);
+    font-size: 10px;
+    line-height: 1.5;
+    text-align: center;
+    margin-top: 25px;
+}
+
+.logout-button {
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    padding: 8px 11px;
+    background: transparent;
+    color: var(--secondary-text);
+    font-size: 11px;
+    margin-left: 12px;
+}
+
+.logout-button:hover {
+    border-color: #F87171;
+    color: #F87171;
+}
+
+/* =====================================
+   SUBJECT MANAGER
+   ===================================== */
+.subject-manager-card {
+    margin-bottom: 22px;
+}
+
+.subject-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.subject-form .form-group {
+    margin-bottom: 0;
+}
+
+.subject-form-actions {
+    display: flex;
+    gap: 8px;
+    padding-bottom: 18px;
+}
+
+.subject-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.subject-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 11px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-size: 12px;
+}
+
+.subject-chip-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.subject-chip-actions button {
+    border: none;
+    background: transparent;
+    color: var(--purple-light);
+    font-size: 11px;
+}
+
+.subject-chip-actions .subject-delete {
+    color: #F87171;
+}
+
+.subject-empty {
+    color: var(--secondary-text);
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .auth-card {
+        padding: 25px 20px;
+    }
+
+    .subject-form {
+        display: block;
+    }
+
+    .subject-form-actions {
+        padding-bottom: 0;
+    }
+
+    .logout-button {
+        margin-left: 0;
+        padding: 7px;
+    }
+}
+
+/* =====================================
+   ARJUNA - FOCUS TIMER
+   ===================================== */
+
+.pomodoro-card {
+    max-width: 780px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 32px 24px;
+}
+
+.technique-picker {
+    max-width: 430px;
+    margin: 0 auto 28px;
+    text-align: left;
+}
+
+.technique-picker label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--secondary-text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.technique-picker select {
+    width: 100%;
+    padding: 12px 13px;
+    background: var(--bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+}
+
+.technique-picker select:focus {
+    border-color: var(--primary-color);
+}
+
+.timer-mode {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.timer-mode-btn {
+    padding: 10px 22px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--secondary-text);
+    font-size: 13px;
+}
+
+.timer-mode-btn.active {
+    background: rgba(139, 92, 246, 0.18);
+    color: var(--purple-light);
+    border-color: var(--primary-color);
+}
+
+.timer-circle-large {
+    width: 250px;
+    height: 250px;
+    margin: 0 auto 28px;
+    border: 8px solid rgba(139, 92, 246, 0.25);
+    outline: 2px solid var(--primary-color);
+    outline-offset: -10px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.timer-circle-large span {
+    font-size: 55px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+.timer-circle-large small {
+    margin-top: 8px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--purple-light);
+}
+
+.timer-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.timer-controls button {
+    min-width: 110px;
+}
+
+.timer-session-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+}
+
+.timer-session-info h3 {
+    color: var(--purple-light);
+    font-size: 22px;
+    margin-bottom: 7px;
+}
+
+.timer-session-info p {
+    color: var(--secondary-text);
+    font-size: 11px;
+}
+
+.timer-message {
+    color: var(--secondary-text);
+    font-size: 12px;
+    margin-top: 24px;
+}
+
+/* =====================================
+   ARJUNA - NOTES MANAGER
+   ===================================== */
+
+/* Notes page uses full available width */
+
+.notes-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.notes-list-card {
+    width: 100%;
+}
+
+.notes-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.notes-list .note-item {
+    margin-bottom: 0;
+}
+
+.note-editor-card,
+.notes-list-card {
+    min-width: 0;
+}
+
+.note-editor-card textarea {
+    width: 100%;
+    min-height: 180px;
+    resize: vertical;
+    padding: 12px 13px;
+    background: var(--bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    outline: none;
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.note-editor-card textarea:focus,
+.notes-search:focus {
+    border-color: var(--primary-color);
+}
+
+.note-editor-card textarea::placeholder {
+    color: #64748B;
+}
+
+.notes-search {
+    width: 100%;
+    padding: 12px 13px;
+    margin-bottom: 17px;
+    background: var(--bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+}
+
+.note-item {
+    padding: 16px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--bg-color);
+}
+
+.note-item h4 {
+    font-size: 14px;
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+
+.note-meta {
+    color: var(--secondary-text);
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+.note-preview {
+    color: var(--secondary-text);
+    font-size: 12px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.note-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.note-empty {
+    padding: 25px 10px;
+    text-align: center;
+    color: var(--secondary-text);
+    font-size: 12px;
+}
+
+/* Notes Responsive Design */
+
+@media (max-width: 900px) {
+    .notes-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .notes-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Final Responsive Adjustments */
+
+@media (max-width: 480px) {
+    .task-completion {
+        min-width: auto;
+        font-size: 10px;
+    }
+
+    .pomodoro-card {
+        padding: 24px 12px;
+    }
+
+    .timer-circle-large {
+        width: 210px;
+        height: 210px;
+    }
+
+    .timer-circle-large span {
+        font-size: 44px;
+    }
+
+    .timer-session-info {
+        gap: 8px;
+    }
+
+    .timer-session-info p {
+        font-size: 10px;
+    }
+
+    .timer-mode {
+        gap: 7px;
+    }
+
+    .timer-mode-btn {
+        padding: 9px 13px;
+    }
+}
